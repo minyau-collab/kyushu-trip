@@ -147,6 +147,38 @@ nav{z-index:100;position:sticky;isolation:isolate}
 .expense-day-label{font-size:.78rem;color:var(--forest);font-weight:650}
 @media(max-width:850px){.expense-summary-grid{grid-template-columns:1fr 1fr}.expense-form-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.expense-summary-grid{grid-template-columns:1fr}.expense-wide{grid-column:span 2}.expense-row{grid-template-columns:1fr auto;gap:5px}.expense-row-main{grid-column:1}.expense-row-amount{grid-column:2;grid-row:1}.expense-row .expense-delete{grid-column:2;grid-row:2;justify-self:end}.expense-day-label{grid-column:1;grid-row:2}}
+
+/* Mobile-only responsive refinement. Tablet and desktop layouts remain unchanged. */
+@media (max-width: 700px) {
+  html, body { width:100%; max-width:100%; overflow-x:hidden; }
+  .wrap, main, .page, .card { min-width:0; }
+  .daily-main-grid { display:grid !important; grid-template-columns:minmax(0,1fr) !important; gap:12px !important; }
+  .daily-confirm-card, .daily-route-card { width:100%; min-width:0; }
+  .daily-confirm-card { order:1; }
+  .daily-route-card { order:2; }
+  .daily-confirm { gap:8px; padding:12px 0; }
+  .daily-confirm > div { display:flex; flex-direction:column; align-items:stretch; gap:8px; min-width:0; }
+  .daily-confirm b { font-size:.98rem; line-height:1.5; overflow-wrap:anywhere; }
+  .daily-link { align-self:flex-start; min-height:42px; padding:8px 14px; white-space:normal; }
+  .daily-route-card img, .maphero img { width:100%; height:auto; max-width:100%; object-fit:contain; }
+  .nav { gap:2px; padding:0 8px; scroll-snap-type:x proximity; }
+  .nav button { flex:0 0 auto; min-height:48px; padding:11px 13px; font-size:.94rem; scroll-snap-align:start; }
+  .nav::-webkit-scrollbar { display:none; }
+  .card { padding:14px; margin-bottom:12px; }
+  .headrow { gap:8px; }
+  .headrow > * { min-width:0; }
+  .event { grid-template-columns:74px minmax(0,1fr); gap:9px; }
+  .event > * { min-width:0; }
+  .tablewrap { max-width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  img { max-width:100%; }
+  input, select, textarea { max-width:100%; }
+}
+@media (max-width: 380px) {
+  .wrap { padding-left:10px; padding-right:10px; }
+  .card { padding:12px; }
+  .nav button { padding-left:11px; padding-right:11px; font-size:.88rem; }
+  .event { grid-template-columns:66px minmax(0,1fr); gap:7px; }
+}
 </style></head><body>
 <header class="hero"><div class="wrap"><div class="eyebrow">KYUSHU · FAMILY JOURNEY · WINTER 2027</div><h1>北九州六日慢活之旅</h1><div class="pills"><span class="pill">2027.01.30 — 02.04</span><span class="pill">一家四口</span><span class="pill">博多 × 北九州 × 別府 × 由布院</span></div><div class="hero-pdf-actions"><button class="btn primary" id="downloadPdf" type="button">下載原始 PDF</button><button class="btn" id="previewPdf" type="button" aria-expanded="false">開啟 PDF 預覽</button></div></div></header><div class="wrap hero-pdf-preview-wrap"><div id="pdfPreview" class="hero-pdf-preview" hidden></div></div>
 <nav><div class="nav"><button class="active" data-page="home">首頁總覽</button><button data-page="daily">每日行程</button><button data-page="todos">預約待辦</button><button data-page="packing">行前檢查</button><button data-page="expenses">花費記錄</button></div></nav>
